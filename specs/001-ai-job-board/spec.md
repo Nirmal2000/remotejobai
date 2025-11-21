@@ -82,9 +82,21 @@ Job seekers can save interesting jobs for later review and create customized job
 
 ---
 
+## Clarifications
+
+### Session 2025-11-21
+
+- Q: The current schema allows multiple employer accounts with the same email, and there's no employer login flow defined. This affects how employers track their job postings and whether they can edit/manage jobs after submission. → A: Email MUST be unique - employers register/login and can view/edit their submitted jobs via authenticated dashboard
+- Q: The spec mentions employers can "edit pending/rejected jobs" (FR-042), but doesn't specify what happens to approved jobs. Once a job is live and approved, employers may want to update details like salary, description, or close the position early. → A: Employers can request edits to approved jobs, which reverts job to "Pending review" for re-approval
+- Q: The spec states job seekers will receive "application notification emails" when someone applies (FR-022), but this should be employer notification emails. Additionally, the notification delivery mechanism isn't specified - should employers receive individual emails per application, or batched daily digests? → A: Individual real-time email per application sent immediately when job seeker applies
+- Q: The spec mentions "validThrough date" for jobs is "30 or 60 days ahead" (FR-069, Assumption 4), but doesn't specify which duration to use or whether it varies by posting type (standard vs featured). → A: Standard jobs expire in 30 days, Featured jobs expire in 60 days
+- Q: The Edge Cases section mentions "What happens when a job seeker deletes their account? (Applications, saved jobs, and alerts must be handled - either deleted or anonymized per data retention policy)" but no specific approach is defined. This affects GDPR compliance and data integrity. → A: Soft delete - Mark account as deleted but retain all data for audit trail
+
+---
+
 ### User Story 5 - Employer Job Posting (Priority: P2)
 
-Employers can post job openings by filling out a comprehensive form with company and job details, choosing between standard (free) or featured (paid) listings, with all jobs requiring admin approval before going live.
+Employers can register an account, log in, post job openings by filling out a comprehensive form with company and job details, choosing between standard (free) or featured (paid) listings, with all jobs requiring admin approval before going live. Employers can manage and edit their submitted jobs through an authenticated dashboard.
 
 **Why this priority**: Essential for supply side of marketplace. Can be developed alongside job seeker features. More complex than browsing (requires payment integration and admin review) but critical for platform sustainability. Lower than P1 because you can seed initial jobs manually.
 
@@ -92,14 +104,18 @@ Employers can post job openings by filling out a comprehensive form with company
 
 **Acceptance Scenarios**:
 
-1. **Given** any visitor, **When** they see the header on any page, **Then** they see a "Post a job" button that opens the employer job posting flow
-2. **Given** an employer fills out the job posting form, **When** they provide company info (name, website, email), job details (title, category [AI role or AI training], location [city, country, remote toggle], optional salary [currency dropdown, min/max], employment type, rich text description and requirements, application method [external URL or internal]), and select standard posting, **Then** they can submit the form
-3. **Given** an employer submits the form, **When** they check both required legal checkboxes (T&C acceptance and job legitimacy confirmation), **Then** the job is created with status "Pending review" and T&C acceptance (boolean, timestamp, IP) is stored
-4. **Given** an employer tries to submit without checking required legal checkboxes, **When** they click submit, **Then** submission is blocked with an error message
-5. **Given** an employer selects "Featured job" posting, **When** they submit the form, **Then** they are redirected to payment selection (DodoPayments or Polar)
-6. **Given** an employer completes payment successfully, **When** payment confirms, **Then** the job is marked as "Featured" and status remains "Pending review"
-7. **Given** payment fails or is cancelled, **When** the employer returns, **Then** they see "Payment failed" message with options to retry or downgrade to standard posting
-8. **Given** all form fields, **When** data is entered, **Then** emails, URLs, countries (dropdown), and currency (dropdown) are validated and normalized, whitespace is trimmed, and HTML injection is prevented in free text fields
+1. **Given** any visitor, **When** they see the header on any page, **Then** they see a "Post a job" button that opens the employer registration or login flow
+2. **Given** a new employer, **When** they register, **Then** they provide company name, website, email, password, accept T&C, and their employer account is created with email uniqueness enforced
+3. **Given** a registered employer, **When** they log in, **Then** they access their employer dashboard showing their posted jobs
+4. **Given** a logged-in employer fills out the job posting form, **When** they provide job details (title, category [AI role or AI training], location [city, country, remote toggle], optional salary [currency dropdown, min/max], employment type, rich text description and requirements, application method [external URL or internal]), and select standard posting, **Then** they can submit the form
+5. **Given** an employer submits the form, **When** they check both required legal checkboxes (T&C acceptance and job legitimacy confirmation), **Then** the job is created with status "Pending review" and T&C acceptance (boolean, timestamp, IP) is stored
+6. **Given** an employer tries to submit without checking required legal checkboxes, **When** they click submit, **Then** submission is blocked with an error message
+7. **Given** an employer selects "Featured job" posting, **When** they submit the form, **Then** they are redirected to payment selection (DodoPayments or Polar)
+8. **Given** an employer completes payment successfully, **When** payment confirms, **Then** the job is marked as "Featured" and status remains "Pending review"
+9. **Given** payment fails or is cancelled, **When** the employer returns, **Then** they see "Payment failed" message with options to retry or downgrade to standard posting
+10. **Given** a logged-in employer, **When** they access their dashboard, **Then** they can view all their submitted jobs with statuses, edit pending/rejected jobs, and view application notifications
+11. **Given** a logged-in employer with an approved job, **When** they edit that job, **Then** the job status reverts to "Pending review" and is removed from public listings until admin re-approves it
+12. **Given** all form fields, **When** data is entered, **Then** emails, URLs, countries (dropdown), and currency (dropdown) are validated and normalized, whitespace is trimmed, and HTML injection is prevented in free text fields
 
 ---
 
@@ -136,7 +152,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 **Acceptance Scenarios**:
 
 1. **Given** an approved job is published, **When** search engines crawl the job detail page, **Then** the page includes complete meta tags (title, description, canonical URL), Open Graph tags (og:title, og:description, og:url, og:image), and Twitter card meta tags (twitter:card, twitter:title, twitter:description)
-2. **Given** an approved job exists, **When** the job detail page is rendered, **Then** JSON-LD JobPosting schema is present with all required fields: title, description (HTML sanitized), datePosted, validThrough (30 or 60 days ahead), employmentType, hiringOrganization (name, sameAs), and jobLocation or jobLocationType for remote roles
+2. **Given** an approved job exists, **When** the job detail page is rendered, **Then** JSON-LD JobPosting schema is present with all required fields: title, description (HTML sanitized), datePosted, validThrough (30 days for standard jobs, 60 days for featured jobs), employmentType, hiringOrganization (name, sameAs), and jobLocation or jobLocationType for remote roles
 3. **Given** jobs are approved or updated, **When** the sitemap generation runs, **Then** /sitemap.xml index exists with child sitemaps (/sitemap-jobs.xml and optionally /sitemap-companies.xml), updated daily or on new approvals, with each URL including lastmod tag
 4. **Given** a job is approved, **When** the status changes to approved, **Then** a backend job calls the Google Indexing API to notify Google of the new URL, and logs success or failure
 5. **Given** a job is updated or expired, **When** the job status changes, **Then** a backend job calls the Google Indexing API to notify Google of the URL update
@@ -156,7 +172,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 - What happens when the daily job alert cron finds 0 new matching jobs? (No email is sent to that alert subscriber)
 - What happens when a job's validThrough date passes? (Job should be automatically archived or marked expired)
 - What happens when resume storage reaches capacity? (System must have storage limits per user and provide clear error messages)
-- What happens when a job seeker deletes their account? (Applications, saved jobs, and alerts must be handled - either deleted or anonymized per data retention policy)
+- What happens when a job seeker deletes their account? (Account is soft deleted: marked as deleted with timestamp, login disabled, but all data retained for audit trail and employer historical records)
 - What happens when Google Indexing API calls fail repeatedly? (System must log failures and have retry logic with exponential backoff)
 - What happens when a job listing has missing optional fields like salary or company logo? (System must handle gracefully with placeholders or "Not specified" messaging)
 - What happens when concurrent admin users approve/reject the same pending job? (System must prevent race conditions with optimistic locking or similar concurrency control)
@@ -181,6 +197,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 - **FR-011**: System MUST provide email + password login functionality
 - **FR-012**: System MUST provide password reset flow via email
 - **FR-013**: System MUST prevent duplicate email registrations
+- **FR-013a**: When job seeker requests account deletion, system MUST soft delete the account (set deleted_at timestamp, disable login) while retaining all associated data (applications, saved jobs, alerts, resume) for audit trail and employer records
 
 **Job Seeker Profile:**
 - **FR-014**: Profile MUST support fields for name, location, role title, experience level, skills list, and links to LinkedIn, GitHub, Portfolio, and Personal website
@@ -193,7 +210,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 **Job Application Flow:**
 - **FR-020**: System MUST support two application methods: external URL redirect and internal resume submission
 - **FR-021**: For external applications with logged-in users, system MUST track clicks and redirect to external URL
-- **FR-022**: For internal applications with logged-in users who have uploaded resume, system MUST create Application record and send email notification to employer
+- **FR-022**: For internal applications with logged-in users who have uploaded resume, system MUST create Application record and send individual real-time email notification to employer immediately (target within 5 minutes)
 - **FR-023**: System MUST prompt resume upload for logged-in users without resume attempting to apply
 - **FR-024**: System MUST show login/sign-up popup for non-logged-in users attempting to apply, save jobs, or create alerts
 - **FR-025**: System MAY optionally prompt signup after N job views by visitors (e.g., 3 views) in Phase 1 experiment
@@ -208,78 +225,90 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 - **FR-032**: Job alert emails MUST include unsubscribe link that sets alert status to "unsubscribed"
 - **FR-033**: Job seekers MUST be able to view all alerts and delete any alert from dashboard
 
+**Employer Registration and Authentication:**
+- **FR-034**: Header on all pages MUST display "Post a job" button that opens employer registration or login flow
+- **FR-035**: Employer registration form MUST collect company name, website URL, email, password, and required T&C acceptance checkbox
+- **FR-036**: System MUST enforce unique email constraint for employer accounts
+- **FR-037**: System MUST validate email and password on employer registration
+- **FR-038**: System MUST store employer T&C acceptance data: boolean, timestamp, IP address
+- **FR-039**: System MUST provide email + password login functionality for employers
+- **FR-040**: System MUST provide password reset flow via email for employers
+- **FR-041**: Employer dashboard MUST display all jobs submitted by that employer with their statuses
+- **FR-042**: Employers MUST be able to edit jobs with status "Pending review" or "Rejected"
+- **FR-042a**: When employers edit an "Approved" job, the job status MUST revert to "Pending review" and be removed from public listings until re-approved by admin
+- **FR-043**: Employers MUST receive individual email notifications in real-time for each new application to their jobs
+- **FR-043a**: Employer dashboard MUST display list of all applications received for their jobs with applicant details and resume download links
+
 **Employer Job Posting:**
-- **FR-034**: Header on all pages MUST display "Post a job" button that opens employer job posting flow
-- **FR-035**: Posting form MUST collect company info: name, website URL, email
-- **FR-036**: Posting form MUST collect job info: title, category (AI role or AI training), location (city, country, remote toggle), optional salary (currency dropdown, min, max), employment type (Full-time, Part-time, Contract, Internship), rich text description, rich text requirements, and application method (external URL or internal)
-- **FR-037**: Posting form MUST offer posting type selection: standard (free) or featured (paid)
-- **FR-038**: Posting form MUST require two legal checkboxes: T&C acceptance and job legitimacy confirmation
-- **FR-039**: System MUST NOT allow submission without required legal checkboxes checked
-- **FR-040**: System MUST store T&C acceptance data: boolean, timestamp, IP or user agent
-- **FR-041**: On form submission, job status MUST be set to "Pending review"
-- **FR-042**: For featured job postings, system MUST redirect to payment selection (DodoPayments or Polar)
-- **FR-043**: System MUST call payment provider checkout session API
-- **FR-044**: On successful payment, job MUST be marked as "Featured" with status remaining "Pending review"
-- **FR-045**: On payment failure or cancellation, system MUST show "Payment failed" message with retry or downgrade options
+- **FR-044**: Job posting form MUST collect job info: title, category (AI role or AI training), location (city, country, remote toggle), optional salary (currency dropdown, min, max), employment type (Full-time, Part-time, Contract, Internship), rich text description, rich text requirements, and application method (external URL or internal)
+- **FR-045**: Posting form MUST offer posting type selection: standard (free) or featured (paid)
+- **FR-046**: Posting form MUST require two legal checkboxes: T&C acceptance and job legitimacy confirmation
+- **FR-047**: System MUST NOT allow submission without required legal checkboxes checked
+- **FR-048**: System MUST store job-level T&C acceptance data: boolean, timestamp, IP or user agent
+- **FR-049**: On form submission, job status MUST be set to "Pending review"
+- **FR-050**: For featured job postings, system MUST redirect to payment selection (DodoPayments or Polar)
+- **FR-051**: System MUST call payment provider checkout session API
+- **FR-052**: On successful payment, job MUST be marked as "Featured" with status remaining "Pending review"
+- **FR-053**: On payment failure or cancellation, system MUST show "Payment failed" message with retry or downgrade options
 
 **Job Status and Admin Review:**
-- **FR-046**: Jobs MUST support status values: Draft, Pending review, Approved, Rejected, Archived
-- **FR-047**: Admin dashboard MUST display new job submissions in "Pending review" status
-- **FR-048**: Admins MUST be able to approve jobs, changing status to "Approved" and making jobs live on public site
-- **FR-049**: Admins MUST be able to reject jobs, changing status to "Rejected" and preventing public visibility
-- **FR-050**: Admins MUST be able to archive jobs, removing them from public listings
-- **FR-051**: Admins MUST be able to mark or unmark jobs as featured
+- **FR-054**: Jobs MUST support status values: Draft, Pending review, Approved, Rejected, Archived
+- **FR-055**: Admin dashboard MUST display new job submissions in "Pending review" status
+- **FR-056**: Admins MUST be able to approve jobs, changing status to "Approved" and making jobs live on public site
+- **FR-057**: Admins MUST be able to reject jobs, changing status to "Rejected" and preventing public visibility
+- **FR-058**: Admins MUST be able to archive jobs, removing them from public listings
+- **FR-059**: Admins MUST be able to mark or unmark jobs as featured
 
 **Admin Panel:**
-- **FR-052**: Admin panel MUST require login for internal team with simple auth
-- **FR-053**: Admin panel MUST provide jobs management with filters, approve/reject/archive actions, and feature toggle
-- **FR-054**: Admin panel MUST provide employer management showing accounts and contact emails
-- **FR-055**: Admin panel MUST provide job seeker management with filters by skills, location, years of experience, and ability to view or download resumes
-- **FR-056**: Admin panel MUST provide job alerts section showing count of active alerts and ability to disable specific user alerts
-- **FR-057**: Admin panel MUST provide logs section showing last N Google Indexing API calls with statuses and last N payment transactions from DodoPayments and Polar
+- **FR-060**: Admin panel MUST require login for internal team with simple auth
+- **FR-061**: Admin panel MUST provide jobs management with filters, approve/reject/archive actions, and feature toggle
+- **FR-062**: Admin panel MUST provide employer management showing accounts and contact emails
+- **FR-063**: Admin panel MUST provide job seeker management with filters by skills, location, years of experience, and ability to view or download resumes
+- **FR-064**: Admin panel MUST provide job alerts section showing count of active alerts and ability to disable specific user alerts
+- **FR-065**: Admin panel MUST provide logs section showing last N Google Indexing API calls with statuses and last N payment transactions from DodoPayments and Polar
 
 **Data Validation and Cleanliness:**
-- **FR-058**: All forms MUST validate and normalize emails, URLs, countries (using dropdown), and currency (using dropdown)
-- **FR-059**: System MUST trim whitespace and convert to consistent case where needed
-- **FR-060**: System MUST prevent HTML injection in free text fields, allowing only basic formatting
+- **FR-066**: All forms MUST validate and normalize emails, URLs, countries (using dropdown), and currency (using dropdown)
+- **FR-067**: System MUST trim whitespace and convert to consistent case where needed
+- **FR-068**: System MUST prevent HTML injection in free text fields, allowing only basic formatting
 
 **SEO and Performance:**
-- **FR-061**: Job detail pages MUST include JSON-LD JobPosting schema with required fields: title, description (HTML sanitized), datePosted, validThrough (30 or 60 days ahead), employmentType, hiringOrganization (name, sameAs), and jobLocation or jobLocationType for remote roles
-- **FR-062**: System MUST implement all approved active jobs with structured data for Google Jobs
-- **FR-063**: System MUST generate auto-updated sitemap at /sitemap.xml with child sitemaps /sitemap-jobs.xml and optionally /sitemap-companies.xml
-- **FR-064**: Sitemaps MUST update daily or when new jobs are approved
-- **FR-065**: Each sitemap URL MUST include lastmod tag
-- **FR-066**: System MUST call Google Indexing API when jobs are approved, updated, or expired
-- **FR-067**: System MUST log Google Indexing API call failures for debugging
-- **FR-068**: Page templates MUST include title tag, meta description, and canonical URL
-- **FR-069**: Admin MUST be able to set global default meta title and description for home page, AI jobs listing page, and AI training jobs page
-- **FR-070**: Pages MUST include Open Graph tags: og:title, og:description, og:url, og:image
-- **FR-071**: Pages MUST include Twitter card meta tags: twitter:card, twitter:title, twitter:description
-- **FR-072**: System MUST achieve Lighthouse performance score of 90+ on desktop and mobile for main pages
-- **FR-073**: System MUST use server-side rendering or static pre-rendering where possible
-- **FR-074**: System MUST implement image optimization and lazy loading
-- **FR-075**: System MUST set HTTP caching headers for static assets
-- **FR-076**: System MUST minify CSS and JS
-- **FR-077**: When company slug or name changes, system MUST 301 redirect old company URL to new one
-- **FR-078**: When job is removed, system MUST 301 redirect job URL to company page or main jobs page
-- **FR-079**: System MUST handle trailing slash and lowercase URL normalization
+- **FR-069**: Job detail pages MUST include JSON-LD JobPosting schema with required fields: title, description (HTML sanitized), datePosted, validThrough (30 days for standard jobs, 60 days for featured jobs), employmentType, hiringOrganization (name, sameAs), and jobLocation or jobLocationType for remote roles
+- **FR-070**: System MUST implement all approved active jobs with structured data for Google Jobs
+- **FR-071**: System MUST generate auto-updated sitemap at /sitemap.xml with child sitemaps /sitemap-jobs.xml and optionally /sitemap-companies.xml
+- **FR-072**: Sitemaps MUST update daily or when new jobs are approved
+- **FR-073**: Each sitemap URL MUST include lastmod tag
+- **FR-074**: System MUST call Google Indexing API when jobs are approved, updated, or expired
+- **FR-075**: System MUST log Google Indexing API call failures for debugging
+- **FR-076**: Page templates MUST include title tag, meta description, and canonical URL
+- **FR-077**: Admin MUST be able to set global default meta title and description for home page, AI jobs listing page, and AI training jobs page
+- **FR-078**: Pages MUST include Open Graph tags: og:title, og:description, og:url, og:image
+- **FR-079**: Pages MUST include Twitter card meta tags: twitter:card, twitter:title, twitter:description
+- **FR-080**: System MUST achieve Lighthouse performance score of 90+ on desktop and mobile for main pages
+- **FR-081**: System MUST use server-side rendering or static pre-rendering where possible
+- **FR-082**: System MUST implement image optimization and lazy loading
+- **FR-083**: System MUST set HTTP caching headers for static assets
+- **FR-084**: System MUST minify CSS and JS
+- **FR-085**: When company slug or name changes, system MUST 301 redirect old company URL to new one
+- **FR-086**: When job is removed, system MUST 301 redirect job URL to company page or main jobs page
+- **FR-087**: System MUST handle trailing slash and lowercase URL normalization
 
 **Multi-Subdomain Architecture:**
-- **FR-080**: Platform MUST operate across three subdomains: public site, employer portal, and admin panel
-- **FR-081**: Each subdomain MUST have dedicated UI, navigation, and role-based access control
-- **FR-082**: All subdomains MUST function as parts of one unified platform with shared data
+- **FR-088**: Platform MUST operate across three subdomains: public site, employer portal, and admin panel
+- **FR-089**: Each subdomain MUST have dedicated UI, navigation, and role-based access control
+- **FR-090**: All subdomains MUST function as parts of one unified platform with shared data
 
 **Future Extensibility:**
-- **FR-083**: System MUST be designed to support additional user roles (e.g., Hiring Manager, Recruiter Admin, Content Moderator) without restructuring
-- **FR-084**: Permissions MUST be flexible and role-based
+- **FR-091**: System MUST be designed to support additional user roles (e.g., Hiring Manager, Recruiter Admin, Content Moderator) without restructuring
+- **FR-092**: Permissions MUST be flexible and role-based
 
 ### Key Entities
 
-- **Job Seeker**: Represents a person seeking employment. Attributes include name, email, password hash, country, years of experience, primary skills, role title, experience level, skills list, social/portfolio links, profile completeness percentage, T&C acceptance data (boolean, timestamp, IP), and email preferences.
+- **Job Seeker**: Represents a person seeking employment. Attributes include name, email, password hash, country, years of experience, primary skills, role title, experience level, skills list, social/portfolio links, profile completeness percentage, T&C acceptance data (boolean, timestamp, IP), email preferences, and deleted_at timestamp (NULL for active accounts, set when soft deleted).
 
 - **Resume**: Represents an uploaded resume file. Attributes include job seeker ID (relationship to Job Seeker), file location (storage path), file name, upload timestamp. One-to-one relationship with Job Seeker (latest resume only).
 
-- **Employer**: Represents a company posting jobs. Attributes include company name, website URL, contact email, and T&C acceptance data (boolean, timestamp, IP).
+- **Employer**: Represents a company posting jobs. Attributes include company name, website URL, contact email (unique), password hash, T&C acceptance data (boolean, timestamp, IP), and created timestamp. One-to-many relationship with Job (one employer can post multiple jobs).
 
 - **Job**: Represents a job posting. Attributes include title, category (AI role or AI training), location (city, country, remote boolean), salary (currency, min, max, optional), employment type, rich text description, rich text requirements, rich text benefits, application method (external URL or internal boolean), posting type (standard or featured), status (Draft, Pending review, Approved, Rejected, Archived), posted date, validThrough date, employer ID (relationship to Employer), and featured boolean.
 
@@ -345,7 +374,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 
 3. **Payment Processing**: DodoPayments and Polar are assumed to provide standard checkout session APIs similar to Stripe. Integration specifics will be addressed during technical planning.
 
-4. **Job Expiration**: Jobs use 30 or 60 days ahead for validThrough date by default. Exact duration to be configurable during implementation.
+4. **Job Expiration**: Standard jobs expire in 30 days, featured jobs expire in 60 days from the approval date. System will automatically archive jobs when validThrough date passes.
 
 5. **Admin Authentication**: "Simple auth" for Phase 1 admin panel means standard session-based authentication with secure password storage. More advanced auth (SSO, MFA) can be added in future phases.
 
@@ -353,7 +382,7 @@ Job listings are optimized for search engine discovery with proper meta tags, st
 
 7. **Subdomain Configuration**: The three subdomains (public, employer, admin) will share a common codebase but serve different route structures and UI themes based on subdomain detection.
 
-8. **Data Retention**: Job seeker accounts, resumes, and applications will be retained indefinitely unless user requests deletion, in which case standard data deletion procedures apply per privacy regulations.
+8. **Data Retention**: Job seeker accounts, resumes, and applications will be retained indefinitely. When job seekers request account deletion, accounts are soft deleted (login disabled, marked with deleted_at timestamp) but all data is retained for audit trail and employer historical records. This approach balances user privacy requests with business needs for application history.
 
 9. **Currency Support**: Initial currency dropdown will include USD, EUR, GBP, and other major currencies. Full list to be defined during planning.
 

@@ -7,7 +7,11 @@
       "Bash(/Users/nirmal/Desktop/remotejobai/.specify/scripts/bash/update-agent-context.sh:*)",
       "Skill(ui-designer)",
       "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
-      "Bash(git rev-parse:*)"
+      "Bash(git rev-parse:*)",
+      "Bash(ls:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(.specify/scripts/bash/setup-plan.sh:*)"
     ],
     "deny": [],
     "ask": []

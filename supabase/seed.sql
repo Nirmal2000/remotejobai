@@ -57,7 +57,7 @@ VALUES (
   true,
   NOW()
 )
-ON CONFLICT (contact_email) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- Insert second test employer
 INSERT INTO employers (
@@ -76,7 +76,7 @@ VALUES (
   true,
   NOW()
 )
-ON CONFLICT (contact_email) DO NOTHING;
+ON CONFLICT DO NOTHING;
 
 -- Insert test approved jobs (AI roles)
 INSERT INTO jobs (

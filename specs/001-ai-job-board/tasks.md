@@ -123,28 +123,28 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T061 [P] [US1] Integration test for homepage job listings display in tests/integration/jobs.test.ts
-- [ ] T062 [P] [US1] Integration test for job filtering (remote, type) in tests/integration/job-filters.test.ts
-- [ ] T063 [P] [US1] Integration test for job detail page rendering in tests/integration/job-detail.test.ts
-- [ ] T064 [P] [US1] Integration test for featured jobs display in tests/integration/featured-jobs.test.ts
+- [X] T061 [P] [US1] Integration test for homepage job listings display in tests/integration/jobs.test.ts
+- [X] T062 [P] [US1] Integration test for job filtering (remote, type) in tests/integration/job-filters.test.ts
+- [X] T063 [P] [US1] Integration test for job detail page rendering in tests/integration/job-detail.test.ts
+- [X] T064 [P] [US1] Integration test for featured jobs display in tests/integration/featured-jobs.test.ts
 
 ### Implementation for User Story 1
 
-- [ ] T065 [P] [US1] Create getApprovedJobs server function in lib/actions/job-actions.ts
-- [ ] T066 [P] [US1] Create getJobById server function in lib/actions/job-actions.ts
-- [ ] T067 [P] [US1] Create getFeaturedJobs server function in lib/actions/job-actions.ts
-- [ ] T068 [P] [US1] Create JobCard component in components/jobs/JobCard.tsx
-- [ ] T069 [P] [US1] Create JobFilters client component in components/jobs/JobFilters.tsx
-- [ ] T070 [P] [US1] Create JobDetailView component in components/jobs/JobDetailView.tsx
-- [ ] T071 [US1] Create homepage in app/(public)/page.tsx with SSG, hero section, job lists
-- [ ] T072 [US1] Create job listing page in app/(public)/jobs/page.tsx with ISR (60s revalidation)
-- [ ] T073 [US1] Create job detail page in app/(public)/jobs/[id]/page.tsx with ISR and generateMetadata
-- [ ] T074 [US1] Add JSON-LD structured data to job detail page
-- [ ] T075 [US1] Implement generateStaticParams for job pages in app/(public)/jobs/[id]/page.tsx
-- [ ] T076 [US1] Create GET /api/jobs endpoint in app/api/jobs/route.ts with filtering
-- [ ] T077 [US1] Create GET /api/jobs/:id endpoint in app/api/jobs/[id]/route.ts
-- [ ] T078 [P] [US1] Create About page in app/(public)/about/page.tsx with SSG
-- [ ] T079 [P] [US1] Create Terms page in app/(public)/terms/page.tsx with SSG
+- [X] T065 [P] [US1] Create getApprovedJobs server function in lib/actions/job-actions.ts
+- [X] T066 [P] [US1] Create getJobById server function in lib/actions/job-actions.ts
+- [X] T067 [P] [US1] Create getFeaturedJobs server function in lib/actions/job-actions.ts
+- [X] T068 [P] [US1] Create JobCard component in components/jobs/JobCard.tsx
+- [X] T069 [P] [US1] Create JobFilters client component in components/jobs/JobFilters.tsx
+- [X] T070 [P] [US1] Create JobDetailView component in components/jobs/JobDetailView.tsx
+- [X] T071 [US1] Create homepage in app/(public)/page.tsx with SSG, hero section, job lists
+- [X] T072 [US1] Create job listing page in app/(public)/jobs/page.tsx with ISR (60s revalidation)
+- [X] T073 [US1] Create job detail page in app/(public)/jobs/[id]/page.tsx with ISR and generateMetadata
+- [X] T074 [US1] Add JSON-LD structured data to job detail page
+- [X] T075 [US1] Implement generateStaticParams for job pages in app/(public)/jobs/[id]/page.tsx
+- [X] T076 [US1] Create GET /api/jobs endpoint in app/api/jobs/route.ts with filtering
+- [X] T077 [US1] Create GET /api/jobs/:id endpoint in app/api/jobs/[id]/route.ts
+- [X] T078 [P] [US1] Create About page in app/(public)/about/page.tsx with SSG
+- [X] T079 [P] [US1] Create Terms page in app/(public)/terms/page.tsx with SSG
 
 **Checkpoint**: Users can browse and view jobs with proper SEO - MVP core functionality complete
 
