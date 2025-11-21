@@ -39,40 +39,40 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T012 Create Supabase project and copy credentials to .env.local
-- [ ] T013 Create database schema: job_seekers table in supabase/migrations/001_create_job_seekers.sql
-- [ ] T014 [P] Create database schema: employers table in supabase/migrations/002_create_employers.sql
-- [ ] T015 [P] Create database schema: admin_users table in supabase/migrations/003_create_admin_users.sql
-- [ ] T016 Create database schema: jobs table with all fields and constraints in supabase/migrations/004_create_jobs.sql
-- [ ] T017 [P] Create database schema: resumes table in supabase/migrations/005_create_resumes.sql
-- [ ] T018 [P] Create database schema: applications table in supabase/migrations/006_create_applications.sql
-- [ ] T019 [P] Create database schema: saved_jobs table in supabase/migrations/007_create_saved_jobs.sql
-- [ ] T020 [P] Create database schema: job_alerts table in supabase/migrations/008_create_job_alerts.sql
-- [ ] T021 [P] Create database schema: payment_transactions table in supabase/migrations/009_create_payment_transactions.sql
-- [ ] T022 [P] Create database schema: api_logs table in supabase/migrations/010_create_api_logs.sql
-- [ ] T023 Create all database indexes per data-model.md in supabase/migrations/011_create_indexes.sql
-- [ ] T024 Create database triggers for slug generation and valid_through in supabase/migrations/012_create_triggers.sql
-- [ ] T025 Setup Row Level Security policies for all tables in supabase/migrations/013_enable_rls.sql
-- [ ] T026 Create Supabase Storage bucket 'resumes' with private access and storage policies
-- [ ] T027 Run database migrations with npx supabase db push
-- [ ] T028 Generate TypeScript types from Supabase schema in lib/supabase/types.ts
-- [ ] T029 Create seed data for testing: admin user, test jobs, test job seeker in supabase/seed.sql
-- [ ] T030 [P] Implement Supabase client initialization in lib/supabase/client.ts
-- [ ] T031 [P] Implement Supabase server-side client in lib/supabase/server.ts
-- [ ] T032 Setup middleware for subdomain routing in middleware.ts per research.md patterns
-- [ ] T033 Add authentication guards to middleware for /dashboard, /admin routes
-- [ ] T034 Create root layout with metadata API in app/layout.tsx
-- [ ] T035 [P] Create base UI components: Button in components/ui/Button.tsx
-- [ ] T036 [P] Create base UI components: Input in components/ui/Input.tsx
-- [ ] T037 [P] Create base UI components: Select in components/ui/Select.tsx
-- [ ] T038 [P] Create base UI components: Modal in components/ui/Modal.tsx
-- [ ] T039 Implement error boundary in app/error.tsx
-- [ ] T040 Implement global loading state in app/loading.tsx
-- [ ] T041 [P] Setup Resend client wrapper in lib/email/send.ts
-- [ ] T042 [P] Create Dodo Payments SDK wrapper in lib/payments/dodo.ts
-- [ ] T043 Create Zod validation schemas in lib/utils/validation.ts for job posting, registration
-- [ ] T044 [P] Create date formatting utilities in lib/utils/date.ts
-- [ ] T045 [P] Create SEO utilities for structured data generation in lib/utils/seo.ts
+- [X] T012 Create Supabase project and copy credentials to .env.local
+- [X] T013 Create database schema: job_seekers table in supabase/migrations/001_create_job_seekers.sql
+- [X] T014 [P] Create database schema: employers table in supabase/migrations/002_create_employers.sql
+- [X] T015 [P] Create database schema: admin_users table in supabase/migrations/003_create_admin_users.sql
+- [X] T016 Create database schema: jobs table with all fields and constraints in supabase/migrations/004_create_jobs.sql
+- [X] T017 [P] Create database schema: resumes table in supabase/migrations/005_create_resumes.sql
+- [X] T018 [P] Create database schema: applications table in supabase/migrations/006_create_applications.sql
+- [X] T019 [P] Create database schema: saved_jobs table in supabase/migrations/007_create_saved_jobs.sql
+- [X] T020 [P] Create database schema: job_alerts table in supabase/migrations/008_create_job_alerts.sql
+- [X] T021 [P] Create database schema: payment_transactions table in supabase/migrations/009_create_payment_transactions.sql
+- [X] T022 [P] Create database schema: api_logs table in supabase/migrations/010_create_api_logs.sql
+- [X] T023 Create all database indexes per data-model.md in supabase/migrations/011_create_indexes.sql
+- [X] T024 Create database triggers for slug generation and valid_through in supabase/migrations/012_create_triggers.sql
+- [X] T025 Setup Row Level Security policies for all tables in supabase/migrations/013_enable_rls.sql
+- [X] T026 Create Supabase Storage bucket 'resumes' with private access and storage policies
+- [X] T027 Run database migrations with npx supabase db push
+- [X] T028 Generate TypeScript types from Supabase schema in lib/supabase/types.ts
+- [X] T029 Create seed data for testing: admin user, test jobs, test job seeker in supabase/seed.sql
+- [X] T030 [P] Implement Supabase client initialization in lib/supabase/client.ts
+- [X] T031 [P] Implement Supabase server-side client in lib/supabase/server.ts
+- [X] T032 Setup middleware for subdomain routing in middleware.ts per research.md patterns
+- [X] T033 Add authentication guards to middleware for /dashboard, /admin routes
+- [X] T034 Create root layout with metadata API in app/layout.tsx
+- [X] T035 [P] Create base UI components: Button in components/ui/Button.tsx
+- [X] T036 [P] Create base UI components: Input in components/ui/Input.tsx
+- [X] T037 [P] Create base UI components: Select in components/ui/Select.tsx
+- [X] T038 [P] Create base UI components: Modal in components/ui/Modal.tsx
+- [X] T039 Implement error boundary in app/error.tsx
+- [X] T040 Implement global loading state in app/loading.tsx
+- [X] T041 [P] Setup Resend client wrapper in lib/email/send.ts
+- [X] T042 [P] Create Dodo Payments SDK wrapper in lib/payments/dodo.ts
+- [X] T043 Create Zod validation schemas in lib/utils/validation.ts for job posting, registration
+- [X] T044 [P] Create date formatting utilities in lib/utils/date.ts
+- [X] T045 [P] Create SEO utilities for structured data generation in lib/utils/seo.ts
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

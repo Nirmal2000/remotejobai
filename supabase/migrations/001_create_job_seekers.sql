@@ -2,7 +2,7 @@
 -- Represents registered job seekers with their profile information
 
 CREATE TABLE IF NOT EXISTS job_seekers (
-  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
 
   -- Auth fields (synced with Supabase Auth)
   email VARCHAR(255) NOT NULL UNIQUE,
