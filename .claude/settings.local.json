@@ -4,7 +4,10 @@
       "Bash(git fetch:*)",
       "Bash(chmod:*)",
       "Bash(/Users/nirmal/Desktop/remotejobai/.specify/scripts/bash/create-new-feature.sh:*)",
-      "Bash(/Users/nirmal/Desktop/remotejobai/.specify/scripts/bash/update-agent-context.sh:*)"
+      "Bash(/Users/nirmal/Desktop/remotejobai/.specify/scripts/bash/update-agent-context.sh:*)",
+      "Skill(ui-designer)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
+      "Bash(git rev-parse:*)"
     ],
     "deny": [],
     "ask": []

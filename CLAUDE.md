@@ -25,5 +25,6 @@ TypeScript with Next.js App Router (React Server Components): Follow standard co
 
 - 001-ai-job-board: Added TypeScript with Next.js App Router (React Server Components) + Next.js, React, Supabase client, Dodo Payments SDK, Tailwind CSS, next-seo, Resend (transactional email)
 
-<!-- MANUAL ADDITIONS START -->
-<!-- MANUAL ADDITIONS END -->
+## Design doc
+
+Refer documents/designs/ai-job-board_design_system.md
