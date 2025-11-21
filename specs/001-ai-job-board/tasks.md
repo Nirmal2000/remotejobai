@@ -90,24 +90,24 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T046 [P] [US7] Unit test for JSON-LD schema generation in tests/unit/seo.test.ts
-- [ ] T047 [P] [US7] Integration test for sitemap generation in tests/integration/seo.test.ts
-- [ ] T048 [P] [US7] Integration test for meta tags on job detail page in tests/integration/seo-meta.test.ts
-- [ ] T049 [P] [US7] Integration test for Google Indexing API call in tests/integration/google-indexing.test.ts
+- [X] T046 [P] [US7] Unit test for JSON-LD schema generation in tests/unit/seo.test.ts
+- [X] T047 [P] [US7] Integration test for sitemap generation in tests/integration/seo.test.ts
+- [X] T048 [P] [US7] Integration test for meta tags on job detail page in tests/integration/seo-meta.test.ts
+- [X] T049 [P] [US7] Integration test for Google Indexing API call in tests/integration/google-indexing.test.ts
 
 ### Implementation for User Story 7
 
-- [ ] T050 [P] [US7] Implement generateJobPostingSchema function in lib/utils/seo.ts
-- [ ] T051 [P] [US7] Implement sanitizeHtmlForSchema function in lib/utils/seo.ts
-- [ ] T052 [P] [US7] Implement generateMetaTags function in lib/utils/seo.ts
-- [ ] T053 [US7] Create dynamic sitemap.ts in app/sitemap.ts with job URLs
-- [ ] T054 [US7] Create robots.ts in app/robots.ts allowing search engine crawlers
-- [ ] T055 [US7] Setup Google Indexing API client in lib/seo/google-indexing.ts
-- [ ] T056 [US7] Implement notifyGoogleIndexing function for URL updates in lib/seo/google-indexing.ts
-- [ ] T057 [US7] Create API route POST /api/seo/notify-google in app/api/seo/notify-google/route.ts
-- [ ] T058 [US7] Create API log helper function in lib/utils/api-logs.ts
-- [ ] T059 [P] [US7] Configure image optimization in next.config.js
-- [ ] T060 [P] [US7] Setup HTTP caching headers for static assets in next.config.js
+- [X] T050 [P] [US7] Implement generateJobPostingSchema function in lib/utils/seo.ts
+- [X] T051 [P] [US7] Implement sanitizeHtmlForSchema function in lib/utils/seo.ts
+- [X] T052 [P] [US7] Implement generateMetaTags function in lib/utils/seo.ts
+- [X] T053 [US7] Create dynamic sitemap.ts in app/sitemap.ts with job URLs
+- [X] T054 [US7] Create robots.ts in app/robots.ts allowing search engine crawlers
+- [X] T055 [US7] Setup Google Indexing API client in lib/seo/google-indexing.ts
+- [X] T056 [US7] Implement notifyGoogleIndexing function for URL updates in lib/seo/google-indexing.ts
+- [X] T057 [US7] Create API route POST /api/seo/notify-google in app/api/seo/notify-google/route.ts
+- [X] T058 [US7] Create API log helper function in lib/utils/api-logs.ts
+- [X] T059 [P] [US7] Configure image optimization in next.config.js
+- [X] T060 [P] [US7] Setup HTTP caching headers for static assets in next.config.js
 
 **Checkpoint**: SEO foundation complete - job pages will have proper structured data when created
 
